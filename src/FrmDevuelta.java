@@ -6,16 +6,21 @@ import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 import javax.swing.WindowConstants;
+import javax.swing.table.DefaultTableModel;
 
 public class FrmDevuelta extends JFrame {
 
     // Arreglo con valores fijos de la moneda colombiana
     private int[] denominaciones=new int[] {100000, 50000, 20000, 10000, 5000, 2000, 1000, 500, 200, 100, 50};
     private int[] existencias=new int[denominaciones.length];
+    private String[] encabezados=new String[]{"Cantidad","Presentacion","Denominacion"};
     private JComboBox cmbDenominacion;
     private JTextField txtExistencia;
+    private JTextField txtDevuelta;
+
 
     // metodo cosntructor
     public FrmDevuelta() {
@@ -71,6 +76,25 @@ public class FrmDevuelta extends JFrame {
             
         });
 
+        JLabel lblDevuelta=new JLabel("Valor a devolver:"); //Declarar
+        lblDevuelta.setBounds(10, 70, 150, 25); //Ubicar
+        getContentPane().add(lblDevuelta);
+
+        txtDevuelta=new JTextField();
+        txtDevuelta.setBounds(170, 70, 100, 25); //Ubicar
+        getContentPane().add(txtDevuelta);
+
+        JButton btnDevuelta=new JButton("Calcular devuelta: "); //Declarar
+        btnDevuelta.setBounds(280, 70, 150, 25); //Ubicar
+        getContentPane().add(btnDevuelta);
+
+        JTable tblDevuelta=new JTable();
+        JScrollPane spDevuelta=new JScrollPane(tblDevuelta);
+        spDevuelta.setBounds(10, 100, 480, 250); //Ubicar
+        getContentPane().add(spDevuelta);
+
+        DefaultTableModel dtmDevuelva=new DefaultTableModel(null, encabezados);
+        tblDevuelta.setModel(dtmDevuelta);
     }
 
     private void consultarActualExistencia() {
@@ -81,4 +105,5 @@ public class FrmDevuelta extends JFrame {
     private void actualizarExistencia(){
         existencias[cmbDenominacion.getSelectedIndex()] = Integer.parseInt(txtExistencia.getText());
     }
+
 }
